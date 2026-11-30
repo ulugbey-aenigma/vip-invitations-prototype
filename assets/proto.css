@@ -1,0 +1,111 @@
+/* Prototype chrome for captured screens (not part of the product). */
+.proto-pill {
+  position: fixed;
+  z-index: 2147483647;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(20 22 24 / 0.9);
+  color: #fff;
+  font: 500 12px/16px 'IBM Plex Sans', system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  direction: ltr;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+  pointer-events: auto;
+  max-width: calc(100vw - 24px);
+}
+.proto-pill[data-pos='tc'] {
+  left: 50%;
+  bottom: auto;
+  top: max(8px, env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+}
+.proto-pill a,
+.proto-pill button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font: inherit;
+}
+.proto-pill a:hover,
+.proto-pill button:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+.proto-pill a:focus-visible,
+.proto-pill button:focus-visible {
+  outline: 2px solid #8fb4ff;
+  outline-offset: 1px;
+}
+.proto-pill [aria-disabled='true'] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.proto-pill .proto-step {
+  padding: 6px 8px;
+  color: rgb(255 255 255 / 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 34ch;
+}
+.proto-pill .proto-sep {
+  width: 1px;
+  height: 16px;
+  background: rgb(255 255 255 / 0.2);
+  margin: 0 2px;
+}
+.proto-toast {
+  position: fixed;
+  z-index: 2147483647;
+  left: 50%;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgb(20 22 24 / 0.92);
+  color: #fff;
+  font: 400 13px/18px 'IBM Plex Sans', system-ui, sans-serif;
+  direction: ltr;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+/* Clickable areas, shown briefly after a click elsewhere, or always with "Show hotspots". */
+.proto-show [data-proto-href],
+.proto-show a[href]:not([href='#']):not([data-proto-missing]) {
+  outline: 2px solid #3b6cf6 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgb(59 108 246 / 0.18) !important;
+}
+[data-proto-href],
+a[href]:not([href='#']):not([data-proto-missing]) {
+  cursor: pointer;
+}
+/* Door app: designed for phones; on wide screens show it at phone width. */
+@media (min-width: 600px) {
+  html[data-proto-frame='phone'] {
+    background: #050706;
+  }
+  html[data-proto-frame='phone'] body {
+    max-width: 430px;
+    margin-inline: auto !important;
+    min-height: 100vh;
+    transform: translateZ(0);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+}
+html.proto-thumb .proto-pill {
+  display: none !important;
+}
